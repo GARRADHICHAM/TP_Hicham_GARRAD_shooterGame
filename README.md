@@ -188,11 +188,11 @@ Oscillateurs, filtres, LFO, bruit blanc — voir `sounds.js`.
 
 ### Pourquoi ce jeu ?
 
-J'ai choisi un shooter top-down parce que c'est le genre où les comportements IA se voient vraiment en jeu. Quand un ennemi prédit mes déplacements ou contourne un mur, le joueur le ressent directement. C'était plus intéressant à implémenter qu'une simple démo.
+J'ai choisi ce jeu parce que j'aime les jeux de tir. J'ai voulu créer quelque chose qui vient de mon imagination, un jeu que j'aurais envie de jouer moi-même. Le shooter top-down était parfait pour ça : on peut y intégrer les steering behaviors de façon naturelle, et en même temps rendre le jeu fun et challengeant. C'était l'occasion de combiner le cours avec quelque chose qui me plaisait vraiment.
 
 ### Comportements choisis
 
-J'ai utilisé **Pursue** pour les soldats et les boss — c'est plus efficace que Seek car l'ennemi anticipe où je vais, pas juste où je suis. Les soldats font aussi du **Seek vers la dernière position connue** quand ils perdent ma trace, ce qui évite qu'ils s'arrêtent dès que je passe derrière un mur. Les monstres utilisent **Arrive** pour ralentir au contact, et tous les ennemis ont **AvoidObstacles** pour ne pas rester bloqués dans les coins.
+J'ai utilisé **Pursue** pour les soldats et les boss, c'est plus efficace que Seek car l'ennemi anticipe où je vais, pas juste où je suis. Les soldats font aussi du **Seek vers la dernière position connue** quand ils perdent ma trace, ce qui évite qu'ils s'arrêtent dès que je passe derrière un mur. Les monstres utilisent **Arrive** pour ralentir au contact, et tous les ennemis ont **AvoidObstacles** pour ne pas rester bloqués dans les coins.
 
 ### Réglage
 
@@ -200,7 +200,10 @@ La partie la plus longue. Le poids d'AvoidObstacles a dû monter à 3.0 sinon le
 
 ### Difficultés rencontrées
 
-Le plus galère c'était les ennemis bloqués dans les coins des labyrinthes — j'ai mis du temps à comprendre que deux murs en angle pouvaient chacun être en dessous du seuil de détection individuellement. Augmenter le poids a réglé le problème. J'ai aussi eu un bug où le jeu démarrait directement sans écran d'accueil parce que `initGame()` était appelé dans `setup()` — simple à corriger une fois trouvé. Et le shop entre boss et niveau suivant m'a forcé à bien structurer la machine à états, ce qui au final a rendu le code beaucoup plus propre.
+- **Ennemis bloqués dans les coins** — deux murs en angle pouvaient chacun être en dessous du seuil de détection d'AvoidObstacles, donc la force retournait zéro. Augmenter le poids à 3.0 a réglé le problème.
+- **Réglage des poids des behaviors** — trouver le bon équilibre entre Pursue, Wander et AvoidObstacles a demandé beaucoup d'essais. Trop fort et les ennemis devenaient soit impossibles soit bloqués, pas assez fort et ça se voyait pas.
+- **Combiner plusieurs behaviors sans qu'ils se contredisent** — par exemple Pursue et AvoidObstacles peuvent tirer dans des directions opposées. Il fallait bien doser pour que le résultat reste cohérent et naturel.
+- **Machine à états du shop** — gérer la transition boss → shop → niveau suivant sans casser les autres états a demandé une restructuration du code.
 
 ---
 
