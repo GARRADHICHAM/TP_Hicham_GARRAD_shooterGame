@@ -3,6 +3,12 @@
 Jeu de tir top-down en JavaScript / p5.js, basé sur les **Steering Behaviors** de Craig Reynolds.
 3 niveaux · 3 boss · Système d'armes · Shop d'améliorations · Son procédural.
 
+## 🎮 Jouer en ligne
+
+**[▶ https://garradhicham.github.io/TP_Hicham_GARRAD_shooterGame/](https://garradhicham.github.io/TP_Hicham_GARRAD_shooterGame/)**
+
+---
+
 ## 🎥 Vidéo de présentation
 
 [![Steering Shooter — IA Autonome avec Steering Behaviors | TP M2 IA2](https://img.youtube.com/vi/p_eXmqChoKE/0.jpg)](https://youtu.be/p_eXmqChoKE)
